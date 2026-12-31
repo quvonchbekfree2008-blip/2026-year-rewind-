@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070b">
+<title>2026 Year Rewind</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,500&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070b;--p:#9b5cff;--g:#f5c542;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;background:radial-gradient(80% 50% at 0 0,#9b5cff38,transparent),radial-gradient(70% 45% at 100% 100%,#f5c54226,transparent),var(--bg) fixed;color:#fff;font:16px/1.65 Poppins,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#bar{position:fixed;top:env(safe-area-inset-top);left:0;height:3px;background:linear-gradient(90deg,var(--p),var(--g));transition:width .5s;z-index:3}
+nav{position:relative;display:flex;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 14px) 18px 0}
+main{position:relative;max-width:520px;margin:auto;padding:28px 22px calc(env(safe-area-inset-bottom) + 40px);text-align:center}
+section{display:none}section.on{display:block;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;overflow-wrap:anywhere}
+h1{font-size:clamp(2.3rem,12vw,4rem);margin:12vh 0 22px;background:linear-gradient(160deg,#fff 35%,var(--g),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.4rem,6.5vw,2rem);margin-bottom:10px}h3{font-size:1.25rem;margin:14px 0}
+p{margin:10px 0;color:#d9d7e3}
+hr{border:0;border-top:1px solid #ffffff22;margin:40px 0}
+.badge{display:inline-block;margin:10px 0;padding:6px 14px;border:1px solid var(--g);border-radius:99px;color:var(--g);font-weight:800;font-size:.8rem}
+figure{margin:14px 0;aspect-ratio:4/3;border:1px solid #f5c54266;border-radius:20px;overflow:hidden;background:#15121f;display:grid;place-items:center;color:#aaa}
+figure img{width:100%;height:100%;object-fit:cover;grid-area:1/1}figure svg{grid-area:1/1;width:100%;height:100%;min-height:0}figure img{position:relative;z-index:1}
+input,textarea{width:100%;padding:15px;margin:10px 0;border-radius:14px;border:1px solid #ffffff30;background:#ffffff0d;color:#fff;font:inherit}
+textarea{min-height:130px;resize:vertical}
+button{font:600 .95rem Poppins,system-ui,sans-serif;color:#fff;cursor:pointer;border:0;border-radius:99px;padding:15px 28px;margin-top:18px;background:linear-gradient(100deg,var(--p),#6d32d9);box-shadow:0 8px 30px #9b5cff55}
+button:disabled{opacity:.5}
+.ghost{background:none;box-shadow:none;margin:0;padding:8px;color:#bbb;font-weight:600;font-size:.85rem}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.err{color:#ff8b8b;min-height:1.6em}.note{font-size:.82rem;color:#aaa}.hp{position:absolute;left:-9999px}
+.on .wobble{animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-3deg)}84%{transform:rotate(3deg)}92%{transform:rotate(-1deg)}}
+dialog{margin:auto;width:min(94vw,640px);max-height:88vh;padding:20px;background:#100e18;color:#fff;border:1px solid #9b5cff66;border-radius:20px}
+dialog::backdrop{background:#000c}
+article{text-align:left;border-top:1px solid #ffffff22;padding:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+h1{font-weight:900;letter-spacing:-.01em}h2{font-weight:900;font-size:clamp(1.7rem,7.5vw,2.4rem)}h3{font-style:italic;font-weight:500;font-size:1.45rem;color:var(--g)}
+body{font-weight:300}p{line-height:1.8}button{letter-spacing:.04em}
+figure+p,figure+p+p{font:italic 500 1.12rem/1.75 "Playfair Display",Georgia,serif;text-align:left;color:#f1ecff;margin:0;padding:8px 20px;background:linear-gradient(100deg,#9b5cff24,#ffffff08);border-left:3px solid var(--g)}
+figure+p{margin-top:18px;padding-top:18px;border-radius:0 18px 0 0}
+figure+p+p{padding-bottom:18px;border-radius:0 0 18px 0}
+figure+p::first-letter{float:left;font-style:normal;font-weight:900;font-size:3.1rem;line-height:1;margin:2px 10px 0 0;color:var(--g)}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<nav><button class="ghost" id="back">← Back</button><button class="ghost" id="snd" aria-pressed="false">Sound: off</button></nav>
+<main>
+<section>
+  <h1>2026 YEAR REWIND</h1>
+  <p>365 days. A new university, a new role, and one moment I wish nobody saw.</p>
+  <p class="note">Three awards. One honest story. Ready?</p>
+  <button data-next>OPEN MY YEAR →</button>
+</section>
+<section>
+  <h2>WHO ARE YOU?</h2>
+  <p>Every good story needs an audience. Tonight, you have a front-row seat.</p>
+  <input id="name" maxlength="60" placeholder="Your name" aria-label="Your name" autocomplete="name">
+  <p class="note">Your name, visit time and wish are saved privately for the page owner.</p>
+  <p class="err" id="e1" role="alert"></p>
+  <button id="go">SHOW ME →</button><br>
+  <button class="ghost" id="notme" hidden>Not you? Change name</button>
+</section>
+<section>
+  <h2>🏆 BEST OF THE YEAR</h2><h3>NEW CHAPTER UNLOCKED! 🎓</h3>
+  <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#4b2a7a"/><stop offset="1" stop-color="#f5a742"/></linearGradient></defs><rect width="400" height="300" fill="url(#s)"/><circle cx="330" cy="80" r="30" fill="#ffe08a"/><path d="M40 110L200 55l160 55z" fill="#f3e6c8"/><rect x="50" y="110" width="300" height="120" fill="#e8d6ae"/><rect x="68" y="125" width="14" height="105" fill="#fff6df"/><rect x="106" y="125" width="14" height="105" fill="#fff6df"/><rect x="144" y="125" width="14" height="105" fill="#fff6df"/><rect x="182" y="125" width="14" height="105" fill="#fff6df"/><rect x="220" y="125" width="14" height="105" fill="#fff6df"/><rect x="258" y="125" width="14" height="105" fill="#fff6df"/><rect x="296" y="125" width="14" height="105" fill="#fff6df"/><rect x="334" y="125" width="14" height="105" fill="#fff6df"/><rect x="180" y="170" width="40" height="60" fill="#5a3b28"/><rect y="230" width="400" height="70" fill="#2f6b45"/><path d="M180 230h40l50 70H130z" fill="#cbb994"/></svg><img src="uwed.jpg" alt="UWED building in Tashkent"></figure>
+  <p>One university. One big dream. In 2026, I officially became a UWED student in Tashkent.</p>
+  <p>New halls, new faces, new goals. It felt like pressing “Start” on a whole new level of life.</p>
+  <p class="note">That was the proud moment. The next one… not so much.</p>
+  <hr>
+  <h2>🤦 SHAME OF THE YEAR</h2><h3 class="wobble">BRO… WHAT WAS THAT? 💀</h3>
+  <figure class="wobble"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><rect width="400" height="300" fill="#c9ced8"/><rect y="250" width="400" height="50" fill="#4a4d57"/><rect x="40" y="30" width="180" height="220" fill="#8d96a8"/><path d="M130 30v220" stroke="#222" stroke-width="7"/><rect x="58" y="55" width="55" height="80" rx="8" fill="#23304a"/><rect x="147" y="55" width="55" height="80" rx="8" fill="#23304a"/><rect x="300" y="0" width="9" height="300" fill="#f5c542"/><g transform="translate(260 190) scale(1.7)"><circle cy="-62" r="17" fill="#d9a27c"/><path d="M-17-66q2-22 19-19t15 19q-16-9-34 0" fill="#1c1410"/><path d="M-26 10q0-52 26-52t26 52z" fill="#44464f"/></g><path d="M280 150l25-15M240 150l-45 40" stroke="#44464f" stroke-width="15" stroke-linecap="round"/><rect x="160" y="185" width="50" height="62" rx="16" fill="#1f3a6b"/><path d="M168 190Q145 140 130 160" fill="none" stroke="#1f3a6b" stroke-width="9"/><text x="330" y="90" font-size="42">😳</text></svg><img src="metro-shame.jpg" alt="Backpack strap caught in metro doors"></figure>
+  <p>Picture this: Tashkent metro, a normal day, backpack in my hand. The doors close… and grab one strap.</p>
+  <p>There I was, holding my bag while the train held it too. I tried to look calm. My face did not cooperate.</p>
+  <p class="note">Just when I thought the year had no more surprises…</p>
+  <hr>
+  <h2>😱 WTF OF THE YEAR</h2><h3>WAIT… I’M THE STAROSTA?!</h3>
+  <figure><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><rect width="400" height="300" fill="#efe6d6"/><rect x="60" y="30" width="280" height="110" rx="6" fill="#285748"/><g transform="translate(200 200) scale(1.6)"><circle cy="-62" r="17" fill="#d9a27c"/><path d="M-17-66q2-22 19-19t15 19q-16-9-34 0" fill="#1c1410"/><path d="M-26 10q0-52 26-52t26 52z" fill="#6d32d9"/></g><rect x="215" y="150" width="34" height="46" rx="3" fill="#f5c542"/><g transform="translate(55 305) scale(1.1)"><circle cy="-62" r="17" fill="#d9a27c"/><path d="M-17-66q2-22 19-19t15 19q-16-9-34 0" fill="#1c1410"/><path d="M-26 10q0-52 26-52t26 52z" fill="#3b6ea5"/></g><g transform="translate(130 305) scale(1.1)"><circle cy="-62" r="17" fill="#d9a27c"/><path d="M-17-66q2-22 19-19t15 19q-16-9-34 0" fill="#1c1410"/><path d="M-26 10q0-52 26-52t26 52z" fill="#a54b5c"/></g><g transform="translate(275 305) scale(1.1)"><circle cy="-62" r="17" fill="#d9a27c"/><path d="M-17-66q2-22 19-19t15 19q-16-9-34 0" fill="#1c1410"/><path d="M-26 10q0-52 26-52t26 52z" fill="#3f7d5a"/></g><g transform="translate(350 305) scale(1.1)"><circle cy="-62" r="17" fill="#d9a27c"/><path d="M-17-66q2-22 19-19t15 19q-16-9-34 0" fill="#1c1410"/><path d="M-26 10q0-52 26-52t26 52z" fill="#555a70"/></g></svg><img src="starosta.jpg" alt="Group starosta in a lecture hall"></figure>
+  <p>No campaign. No speech. No warning. Suddenly, I was the starosta.</p>
+  <p>Now I’m the person who gets “Is there class today?” at any hour. Big responsibility, great lessons, endless messages.</p>
+  <button data-next>ONE LAST THING →</button>
+</section>
+<section>
+  <h2>BEFORE YOU GO…</h2>
+  <p>2026 made me proud, made me blush and made me grow. Thank you for being part of the story.</p>
+  <div id="form">
+    <h3>What do you wish me for 2027?</h3>
+    <p class="note">A kind word, a bold prediction or friendly advice: I’ll read it.</p>
+    <textarea id="wish" maxlength="1000" placeholder="Write something meaningful… (optional)" aria-label="Your wish"></textarea>
+    <p class="err" id="e2" role="alert"></p>
+    <button id="send">SEND ❤️</button><br>
+    <button class="ghost" id="skip">Finish without a wish</button>
+  </div>
+  <div id="done" hidden><h3 id="thanks"></h3><p>Thank you for being part of my 2026. See you in the next chapter.</p></div>
+</section>
+</main>
+
+<script>
+// Paste your Google Apps Script web app URL (ends with /exec) between the quotes
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwNUMRxGNdVjm4C9EhX5WwZcJ70cp4ONAq1PJbZqOfsgddAoRLfFVKD37JOBIsYZbSPwg/exec";
+const $=id=>document.getElementById(id), S=[...document.querySelectorAll('section')];
+const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+let step=0, audio, sound=false;
+
+function show(n){
+  step=n; S.forEach((s,i)=>s.classList.toggle('on',i===n));
+  $('bar').style.width=(n+1)/S.length*100+'%';
+  $('back').style.visibility=n?'visible':'hidden';
+  scrollTo(0,0); chime();
+}
+function chime(){
+  if(!sound)return;
+  [660,990].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;
+    o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+.5);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.5)});
+}
+$('snd').onclick=e=>{sound=!sound;if(sound){audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}
+  e.target.textContent='Sound: '+(sound?'on':'off');e.target.setAttribute('aria-pressed',sound);chime()};
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>show(step+1));
+$('back').onclick=()=>show(step-1);
+document.querySelectorAll('figure img').forEach(i=>{i.onerror=()=>i.remove();if(i.complete&&!i.naturalWidth)i.remove()});
+
+let visitorName=store.get('r_name')||'', vid=store.get('r_id');
+if(!vid){vid=Date.now().toString(36)+Math.random().toString(36).slice(2,10);store.set('r_id',vid)}
+
+async function save(wish){
+  if(!SHEET_URL)return false;
+  try{
+    const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams({id:vid,name:visitorName,wish})});
+    return (await r.text())==='ok';
+  }catch(e){console.warn(e);return false}
+}
+function go(){
+  const name=visitorName||$('name').value.trim().replace(/\s+/g,' ');
+  if(!name)return $('e1').textContent='Please enter your name.';
+  visitorName=name;store.set('r_name',name);$('e1').textContent='';
+  show(2);save('');
+}
+$('go').onclick=go;
+$('name').onkeydown=e=>{if(e.key==='Enter')go()};
+$('notme').onclick=()=>{store.del('r_name');store.del('r_id');location.reload()};
+if(visitorName){$('name').value=visitorName;$('name').readOnly=true;$('notme').hidden=false}
+
+function finish(title){$('thanks').textContent=title;$('form').hidden=true;$('done').hidden=false}
+$('skip').onclick=async()=>{
+  if(!visitorName)return show(1);
+  finish('THANK YOU ❤️');save('');
+};
+$('send').onclick=async()=>{
+  const wish=$('wish').value.trim();
+  if(!visitorName)return show(1);
+  if(!wish)return $('e2').textContent='Write a wish, or finish without one.';
+  $('send').disabled=true;$('e2').textContent='Sending…';
+  const ok=await save(wish);
+  $('send').disabled=false;
+  if(!ok)return $('e2').textContent='Could not send. Please try again.';
+  finish('YOUR WISH HAS BEEN RECEIVED ❤️');
+};
+
+const cv=$('fx'),cx=cv.getContext('2d');
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+const dots=Array.from({length:55},(_,i)=>({x:Math.random(),y:Math.random(),r:Math.random()*2+.5,v:Math.random()*.0006+.0002,c:i%3?'#9b5cff':'#f5c542'}));
+(function draw(){cx.clearRect(0,0,cv.width,cv.height);
+  for(const d of dots){d.y=(d.y-d.v+1)%1;cx.beginPath();cx.arc(d.x*cv.width,d.y*cv.height,d.r,0,7);cx.fillStyle=cx.shadowColor=d.c;cx.shadowBlur=12;cx.fill()}
+  requestAnimationFrame(draw)})();
+
+show(0);
+</script>
+</body>
+</html>
